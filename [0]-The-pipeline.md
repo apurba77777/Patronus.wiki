@@ -1,4 +1,4 @@
-# Preparing to conjure Patronus
+# **Preparing to conjure Patronus**
 
 Patronus is advanced magic which is difficult to learn and might require a lot of patience. 
 
