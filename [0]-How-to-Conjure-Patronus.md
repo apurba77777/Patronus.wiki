@@ -39,7 +39,7 @@ Patronus is conjured by running a bash script on a terminal with a configuration
 
 Make a configuration (plain text) file defining the following path variables. Perhaps providing full paths will lead to less confusions.  
 
-1. `pyex`       _Python executable_. Preferably the `python3.12` executable in the `basilisk` virtual environment.
+1. `pyex`       --> _Python executable_. Preferably the `python3.12` executable in the `basilisk` virtual environment.
 
 2. `Pipe_Dir`   _Path to Patronus directory_. 
 
