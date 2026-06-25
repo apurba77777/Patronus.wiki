@@ -29,7 +29,7 @@ Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.ms`
 
 ### calch0      
 
-Calibrate the single channel file using `FLuxCal`, `PhaseCal`, `CalUvLim`, `GainInt`, `RefAntenna`, `MinSNR`.
+Calibrate the single channel file using `FLuxCal`, `PhaseCal`, `CalUvLim`, `GainInt`, `RefAntenna` and `MinSNR`.
 
 Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.ms` \
 Output: `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.cal`, `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.fl` 
@@ -37,14 +37,23 @@ Output: `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.cal`, `[WorkDir]/[UvMsDir]/[Reduc
 
 ### exbpcal     
 
-//  Extract bandpass calibrator file
+Extract bandpass calibrator file using `CorrProds`, `CalUvLim` and `FLuxCal`.
+
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName].ms`, `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.fl` \
+Output: `[WorkDir]/[UvMsDir]/[ReducedName]_bpcal_[FluxCal].ms`
+
 
 ### calbpcal    
 
-//  Calibrate bandpass
+Calibrate bandpass using `FLuxCal`, `CalUvLim`, `RefAntenna` and `MinSNR`.
 
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_bpcal_[FluxCal].ms` \
+Output: `[WorkDir]/[UvMsDir]/[ReducedName]_bpcal_[FluxCal].bp` 
 
 ### extarget   
 
- //  Extract calibrated target file
+Extract calibrated target file using `TargetName`, `TarUvLim` and `CorrProds`.
+
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName].ms`, `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.fl` and `[WorkDir]/[UvMsDir]/[ReducedName]_bpcal_[FluxCal].bp` \
+Output: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName].ms`
 
