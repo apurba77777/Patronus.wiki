@@ -1,4 +1,4 @@
-Basic calibration of GMRT data may be done using the muggle-friendly spells described below. 
+Basic calibration of GMRT data may be done using the muggle-friendly spells described below. Required parameters and input files are mentioned for each spell.
 
 ### fitstoms    
 
