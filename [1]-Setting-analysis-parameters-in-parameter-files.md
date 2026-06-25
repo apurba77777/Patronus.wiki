@@ -127,3 +127,5 @@ This file is absolutely necessary to conjure Partonus and contains parameters fo
 * `TwtRobust`: Robust for Briggs weighting 
 * `TavgChan`: Channel averaging for snapshot imaging
 * `TphaseCen`: Phase centre (blank string implies default value)
+
+See descriptions of spells for further details about their respective relevant parameters.
