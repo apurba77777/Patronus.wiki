@@ -97,5 +97,5 @@ Try the spell `expecto_patronum` by running
 
 `conjure.sh -c [config file] -s expecto_patronum`.
 
-If you see your Patronus on the terminal, your installation is probably working.
+If _you see your Patronus on the terminal_, your installation is _probably working_.
 
