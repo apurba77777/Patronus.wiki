@@ -33,7 +33,7 @@ If this file is missing, flagging with aNKflag will not work but everything else
 
 ## Calibration and Imaging Parameters (`parfile`)
 
-This file is absolutely necessary to conjure Partonus and contains parameters for data reduction. While all parameters are not required for casting all spells, if necessary parameters are missing spells won't work. A brief description of the parameters is given below.
+This file is absolutely necessary to conjure Partonus and contains parameters for data reduction. While all parameters are not required for casting all spells, if necessary parameters are missing spells won't work. Some parameters are _only relevant for advanced magic_ and can be ignored for normal usage. A brief description of the parameters is given below.
 
 ### Paths and Directories 
 
@@ -71,75 +71,59 @@ This file is absolutely necessary to conjure Partonus and contains parameters fo
 * `CalIter`: Flag-cal iterations (Only relevant for advanced magic) 
 * `BpIter`: Flag-bandpass iterations (Only relevant for advanced magic) 
 
-#   Computing and transformation
+###   Computing and transformation
 
-FlgThreads:   8                       #   Number of threads for flagging
-TarChanAvg:   5                       #   Channel averaging factor for selfcal
-FinChanAvg:   5                       #   Channel averaging factor for uvsub
-TarUvLim:     "3~200klambda"          #   UV range for the target field
+* `FlgThreads`: Number of threads for flagging
+* `TarChanAvg`: Channel averaging factor for selfcal
+* `FinChanAvg`: Channel averaging factor for uvsub
+* `TarUvLim`: UV range for the target field
 
+### Imaging and self-calibration
 
-# Imaging and self-calibration
+* `VisList`: List of visibilities (without .ms) for imaging. `null` implies default generated from `ReducedName`. Otherwise, provide a list in YAML syntax.  
+* `PreModel`: Existing model to use
 
-VisList:      null                    #   null --> default generated from ReducedName
-#    - "30june2024_b4_J1832"          #   List of visibilities (without .ms) for imaging  
+### Continuum imaging for selfcal 
 
-PreModel:     ""                      #   Existing model to use
+* `ImgUvLim`: UV range to use for imaging
+* `ImUvTaper`: UV taper 
+* `ImgSize`: Image size in pixel units [rectangle not yet supported]
+* `CellSize`: Pixel size
+* `WprojPln`: Number of w-projection planes, -1 for automatic
+* `WtRobust`: Robust for Briggs weighting 
+* `ImNiter`: Number of iterations
+* `ClnSigma`: N-sigma threshold for cleaning
+* `DeconScls`: Scales for deconvolution
+* `SclBias`: Bias towards smaller scales
+* `MaskFile`: Pre-existing clean mask
+* `scapp`: Self-cal approach. p, ap, otherwise normal. (Only relevant for advanced magic)
 
-# Continuum imaging for selfcal 
+###   Self-cal convergence
 
-ImgUvLim:     "3~200klambda"          #   UV range to use for imaging
-ImUvTaper:    ["35klambda"]           #   UV taper 
+* `PeakThresh`: Peak threshold for source detection (Only relevant for advanced magic)
+* `IslThresh`: Island threshold (Only relevant for advanced magic)       
+* `CenFrac`: Fractional box size for source detection (Only relevant for advanced magic)   
+* `MaxIter`: Maximum iterations for full selfcal (Only relevant for advanced magic)
+* `MaxSrcs`: Maximum number of sources to compare (Only relevant for advanced magic)
+* `TolPos`: Position tolerance in units of uncertainty (Only relevant for advanced magic)
+* `TolPeak`: Fractional tolerance in peak value (Only relevant for advanced magic)
+* `TolRms`: Fractional tolerance in residual RMS (Only relevant for advanced magic)
 
-ImgSize:      [3000]                  #   In pixel units [rectangle not yet supported]
-CellSize:     ["1.0arcsec"]           #   Pixel size
-WprojPln:     100                     #   Number of w-projection planes, -1 for automatic
-WtRobust:     0.0                     #   Robust for Briggs weighting 
+### Final continuum image
 
-ImNiter:      3000                    #   Number of iterations
-ClnSigma:     10.0                    #   N-sigma threshold for cleaning
-DeconScls:    [0, 3, 15]              #   Scales for deconvolution
-SclBias:      0.5                     #   Bias towards smaller scales
+* `FinImage`: Name of the final image
+* `FinUvLim`: UV range to use for imaging
+* `ImRobust`: Robust for Briggs weighting 
+* `FiNiter`: Number of iterations
+* `FinSigma`: N-sigma threshold for cleaning
 
-MaskFile:     ""
-                                      #   Pre-existing clean mask
-scapp:        "p"                     #   Self-cal approach (p, ap, otherwise normal)
+### Snapshot imaging
 
-#   Self-cal convergence
-
-PeakThresh:   6.0                     #   Peak threshold for source detecion
-IslThresh:    5.0                     #   Island threshold       
-CenFrac:      0.05                    #   Fractional box size for source detection    
-MaxIter:      5                       #   Maximum iterations for full selfcal
-MaxSrcs:      6                       #   Maximum number of sources to compare
-
-TolPos:       1.0                     #   Position tolerance in units of uncertainty
-TolPeak:      0.1                     #   Fractional tolerance in peak value
-TolRms:       0.2                     #   Fractional tolerance in residual RMS
-
-
-
-# Final continuum image
-
-FinImage:     "J1832_30june2024_b4"   #   Name of the final image
-FinUvLim:     "3~200klambda"          #   UV range to use for imaging
-ImRobust:     0.0                     #   Robust for Briggs weighting 
-FiNiter:      5000                    #   Number of iterations
-FinSigma:     5.0                     #   N-sigma threshold for cleaning
-
-
-
-# Snapshot imaging
-
-CubeDir:      "tcubes/"               #   Directory for cubes (within OutDir)
-
-VisUvSub:     null
-#    - "30june2024_b4_J1832"           #   List of visibilities (without .ms) for uvsub imaging
-
-TimgSize:     [32]                    #   In pixel units 
-TcellSize:    ["1.0arcsec"]           #   Pixel size
-TwprojPln:    1                       #   Number of w-projection planes, -1 for automatic
-TwtRobust:    0.5                     #   Robust for Briggs weighting 
-TavgChan:     2                       #   Channel averaging for snapshot imaging
-
-TphaseCen:    "J2000 258.20191deg -9.18758deg"   #   Phase centre (blank string --> default)
+* `CubeDir`: Directory for cubes (within `OutDir`)
+* `VisUvSub`: List of visibilities (without .ms) for uvsub imaging. `null` implies default generated from `ReducedName`. Otherwise, provide a list in YAML syntax.
+* `TimgSize`: Image size in pixel units 
+* `TcellSize`: Pixel size
+* `TwprojPln`: Number of w-projection planes, -1 for automatic
+* `TwtRobust`: Robust for Briggs weighting 
+* `TavgChan`: Channel averaging for snapshot imaging
+* `TphaseCen`: Phase centre (blank string implies default value)
