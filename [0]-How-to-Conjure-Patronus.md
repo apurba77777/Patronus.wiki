@@ -95,5 +95,7 @@ The Patronus installation can be tested at this stage using the sample parameter
 
 Try the spell `expecto_patronum` by running
 
-`conjure.sh -c [config file] -s expecto_patronum`
+`conjure.sh -c [config file] -s expecto_patronum`.
+
+If you see your Patronus on the terminal, your installation is probably working.
 
