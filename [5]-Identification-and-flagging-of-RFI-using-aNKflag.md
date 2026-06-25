@@ -10,3 +10,7 @@
 ### flagtarget  
 
 //  Flag calibrated target file
+
+### flagselfcal 
+
+Flag calibrated visibilities
