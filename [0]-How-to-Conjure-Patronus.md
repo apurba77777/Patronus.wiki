@@ -34,19 +34,21 @@ Patronus is conjured by running a bash script on a terminal with a configuration
 
 ## The configuration file
 
-Make a configuration (plain text) file defining the following path variables. 
+Make a configuration (plain text) file defining the following path variables. Perhaps providing full paths will lead to less confusions.  
 
-`pyex'       _Python executable_.
+`pyex`       _Python executable_. Preferably the `python3.12` executable in the `basilisk` virtual environment.
 
 `Pipe_Dir`   _Path to Patronus directory_. 
 
-`parfile`    _Parameter file (without .yml)_.
+`parfile`    _Parameter file (without .yml)_. YAML file containing data reduction parameters. Details are provided later in this wiki.
 
-`flgpar`     _Flagging parameters(without .yml)_.
+`flgpar`     _Flagging parameters(without .yml)_. YAML file containing flagging parameters. Details are provided later in this wiki.
 
-`rfifile`    _List of bad frequency ranges_.
+`rfifile`    _List of bad frequency ranges_. Text file containing a list of frequency ranges known to be affected by RFI.
 
-`logfile`    _Log file to write messages_. 
+`logfile`    _Log file to write messages_. A text file where messages will be written.
+
+A Sample configuration file can be found in the `templates` sub-directory along with samples of `parfile`, `flgpar` and `rfifile`. Details of these parameter files are given later in this wiki.
 
 
 ## Running the bash script
