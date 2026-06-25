@@ -28,4 +28,21 @@ If you don't see any error messages, you're probably good to go.
 
 
 
+# Conjuring Patronus
+
+Patronus is conjured by running a bash script on a terminal with a configuration file.
+
+## The configuration file
+
+Make a configuration (plain text) file defining the following path variables. 
+
+`pyex'       _Python executable_.
+`Pipe_Dir`   _Path to Patronus directory_. 
+`parfile`    _Parameter file (without .yml)_.
+`flgpar`     _Flagging parameters(without .yml)_.
+`rfifile`    _List of bad frequency ranges_.
+`logfile`    _Log file to write messages_. 
+
+## Running the bash script
+
 
