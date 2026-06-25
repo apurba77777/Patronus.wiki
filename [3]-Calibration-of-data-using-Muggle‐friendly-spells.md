@@ -48,15 +48,3 @@ Output: `[WorkDir]/[UvMsDir]/[ReducedName]_ch0.cal`, `[WorkDir]/[UvMsDir]/[Reduc
 
  //  Extract calibrated target file
 
-### flagch0     
-
-//  Flag single channel file
-
-
-### flagbpcal   
-
-//  Flag bandpass calibrator file
-
-### flagtarget  
-
-//  Flag calibrated target file
