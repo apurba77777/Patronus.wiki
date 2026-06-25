@@ -39,21 +39,55 @@ Patronus is conjured by running a bash script on a terminal with a configuration
 
 Make a configuration (plain text) file defining the following path variables. Perhaps providing full paths will lead to less confusions.  
 
-1. `pyex`       --> _Python executable_. Preferably the `python3.12` executable in the `basilisk` virtual environment.
+1. `pyex`       : _Python executable_. Preferably the `python3.12` executable in the `basilisk` virtual environment.
 
-2. `Pipe_Dir`   _Path to Patronus directory_. 
+2. `Pipe_Dir`   : _Path to Patronus directory_. 
 
-3. `parfile`    _Parameter file (without .yml)_. YAML file containing data reduction parameters. Details are provided later in this wiki.
+3. `parfile`    : _Parameter file (without .yml)_. YAML file containing data reduction parameters. Details are provided later in this wiki.
 
-4. `flgpar`     _Flagging parameters(without .yml)_. YAML file containing flagging parameters. Details are provided later in this wiki.
+4. `flgpar`     : _Flagging parameters(without .yml)_. YAML file containing flagging parameters. Details are provided later in this wiki.
 
-5. `rfifile`    _List of bad frequency ranges_. Text file containing a list of frequency ranges known to be affected by RFI.
+5. `rfifile`    : _List of bad frequency ranges_. Text file containing a list of frequency ranges known to be affected by RFI.
 
-6. `logfile`    _Log file to write messages_. A text file where messages will be written.
+6. `logfile`    : _Log file to write messages_. A text file where messages will be written.
+
+Save the configuration file with an extension `.con`. 
 
 A Sample configuration file can be found in the `templates` sub-directory along with samples of `parfile`, `flgpar` and `rfifile`. Details of these parameter files are given later in this wiki.
 
 
 ## Running the bash script
+
+Make the bash script `conjure.sh` executable and run 
+
+`conjure.sh -c [config file] -s [spells/charms] [additional options]`
+
+where `[config file]` is the configuration file without the extension `.con`. 
+
+To see basic instructions, run
+
+`conjure.sh -c [config file] --help`
+
+which should show the following options on terminal. 
+
+`-c / --conf [C]`: where `[C]` is the configuration file (without `.con`).
+
+`-s / --spell [S]`: where `[S]` is the spell/charm. These are described later in this wiki.
+
+`-i / --imnew [I]`: where `[I]` is the name extension of the (new) image (only relevant for imaging).
+
+`-j / --imold [I]`: where `[I]` is the name extension of the old image (only relevant for comparing images).
+
+`-p / --pcal`: to force phase only calibration (only relevant for self-calibration).
+
+`--save`: to save model in model column (only relevant for imaging).
+
+`--interactive`: to enable interactive source masking (only relevant for imaging).
+
+`--obliviate`: to clear existing files if required
+
+`--flagrate`: to write terminal messages to logfile (as well as terminal)
+
+
 
 
