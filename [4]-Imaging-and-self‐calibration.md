@@ -5,15 +5,22 @@ The muggle-friendly spells described below may be used for self-calibration and 
 
 Channel average target visibilities using `TarChanAvg`.
 
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName].ms` or `VisList` in `[WorkDir]/[UvMsDir]` 
+Output: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]`
+
 
 ### imgtarget   
 
-Image the calibrated target using
+Image the calibrated target using parameters under `Continuum imaging for selfcal`
 
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]`
+Output: Image files
 
 ### selfcal
 
-Self calibrate visibilities using 
+Self calibrate visibilities using parameters under `Calibration`
+
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]`
 
 
 Note that it is not required to do these steps in order. Each spell should work as long as the relevant parameters are defined in the parameter file and the required input files exist (in the expected path and under the expected filenames).
