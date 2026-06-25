@@ -86,8 +86,14 @@ which should show the following options on terminal.
 
 `--obliviate`: to clear existing files if required
 
-`--flagrate`: to write terminal messages to logfile (as well as terminal)
+`--flagrate`: to write terminal messages to `logfile` defined in the configuration file (as well as terminal)
 
 
+## Testing installation
 
+The Patronus installation can be tested at this stage using the sample parameter files. Provide paths to the sample parameter files in the configuration file and edit `parfile` to provide a valid path in `WorkDir`. 
+
+Try the spell `expecto_patronum` by running
+
+`conjure.sh -c [config file] -s expecto_patronum`
 
