@@ -41,6 +41,8 @@ Required image **files**: `[WorkDir]/[ImgDir]/[TargetName]_[imnew].image.tt0` wh
 
 _Image Normal Continuum Emission using Nice Data from Interferometric Observations_. Makes the _final_ continuum image using `Continuum imaging for selfcal` parameters and `Final continuum image` parameters where the latter are chosen over the former if necessary. 
 
+Required the same input files as normal imaging.
+
 
 ***
   
