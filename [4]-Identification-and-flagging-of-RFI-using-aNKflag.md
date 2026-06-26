@@ -32,7 +32,7 @@ Flagging is done on the input file itself. Keep a back-up for safety.
 
 ### flagselfcal 
 
-Flag self-calibrated visibilities. 
+Flag self-calibrated visibilities. Flagging parameters are set by `FlgNorm` in the `ankpar` file.
 
-Required file: [WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms or VisList_avg (tricky) in [WorkDir]/[UvMsDir]
+Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]`
 
