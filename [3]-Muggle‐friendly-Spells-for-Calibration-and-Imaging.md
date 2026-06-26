@@ -95,7 +95,7 @@ Output: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg`
 
 ### imgtarget   
 
-Image the calibrated target using parameters under `Continuum imaging for selfcal`
+Image the calibrated target using parameters under `Continuum imaging for selfcal`. The images will be created in `ImgDir` with the string identifier passed in the command line argument `-i`. Use the option `--save` to save the continuum model in the model column. Use the `--interactive` option if you intend to add/modify the clean-mask interactively.
 
 Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]` \
 Output: Image files
@@ -104,7 +104,7 @@ Output: Image files
 
 ### selfcal
 
-Self calibrate visibilities using parameters under `Calibration`
+Self calibrate visibilities using parameters under `Calibration`. Use the `-p` option if you want to run a phase-only self-calibration. Otherwise self-calibration will be done for both amplitude and phase.
 
 Required file: `[WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms` or `VisList_avg` (tricky) in `[WorkDir]/[UvMsDir]`
 
