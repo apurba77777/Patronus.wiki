@@ -1,6 +1,6 @@
 
 
-#   Simple & convenient charms          
+##   Simple & convenient charms          
 
 ### obliviate   //  Clear existing files 
 
@@ -8,8 +8,9 @@
 
 ### revelio     //  Reveal configuration parameters
 
+***
 
-#   Advanced spells and charms (Should NOT be attempted before passing O. W. L.s)
+##   Advanced spells and charms (Should NOT be attempted before passing O. W. L.s)
 
                         
 ### accio       //  Accumulate Continuum Components in Image Output
@@ -19,8 +20,9 @@
 ### incendio    //  Image Normal Continuum Emission using Nice Data from Interferometric Observations
 
 
+***
   
-#   Dangerous spells and curses ( Extreme caution recommended !! Should NOT be attempted before passing N.E.W.T.s)
+##   Dangerous spells and curses ( Extreme caution recommended !! Should NOT be attempted before passing N.E.W.T.s)
 
 ### crucio      //  Calibrate Response for an Uncorrupted Channel Isolated from Observation 
 
