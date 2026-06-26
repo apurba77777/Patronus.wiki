@@ -52,28 +52,28 @@ Extreme caution recommended !! Should NOT be attempted before passing N.E.W.T.s
 
 ### crucio      
 
-Calibrate Response for an Uncorrupted Channel Isolated from Observation 
+_Calibrate Response for an Uncorrupted Channel Isolated from Observation_. Calibrates the single channel file starting from the raw UVFITS using `CalIter` iterations of flagging and gain calibration.
 
 ### defodio     
 
-Determine Effects of Frequency Ousting Detected Interference in Observation
+_Determine Effects of Frequency Ousting Detected Interference in Observation_. Calibrates bandpass using outputs of single channel gain calibration, and `BpIter` iterations of flagging and bandpass calibration. Returns calibrated and flagged target visibilities.
 
 ### confringo   
 
-Calibrate Observation for Normal and Frequency Response of the Instrument with Natural Good Objects
+_Calibrate Observation for Normal and Frequency Response of the Instrument with Natural Good Objects_. Returns gain and bandpass calibrated and flagged target visibilities.
 
 ### imperio     
 
-Iterative Mapping of Persistent Emission in Radio using Interferometric Observations
+_Iterative Mapping of Persistent Emission in Radio using Interferometric Observations_. 
 
 ### reducto     
 
-Reduce entire dataset to usable calibrated target outputs
+_Reduce entire dataset to usable calibrated target outputs_.
 
 ### rictusempra 
 
-Remove Image Components Through Uv Subtraction and Endeavour Mitigation of Persistent Radio Aberrations 
+_Remove Image Components Through Uv Subtraction and Endeavour Mitigation of Persistent Radio Aberrations_.
 
 ### petrificus  
 
-Produce and Encapsulate Time Resolved Images into a Fits Image by Combining Unique Snapshots
+_Produce and Encapsulate Time Resolved Images into a Fits Image by Combining Unique Snapshots_.
