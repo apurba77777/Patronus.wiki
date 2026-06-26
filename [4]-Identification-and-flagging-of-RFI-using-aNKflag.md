@@ -34,3 +34,5 @@ Flagging is done on the input file itself. Keep a back-up for safety.
 
 Flag self-calibrated visibilities. 
 
+Required file: [WorkDir]/[UvMsDir]/[ReducedName]_[TargetName]_avg.ms or VisList_avg (tricky) in [WorkDir]/[UvMsDir]
+
