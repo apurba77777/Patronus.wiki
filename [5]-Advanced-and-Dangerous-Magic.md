@@ -52,7 +52,7 @@ Extreme caution recommended !! Should NOT be attempted before passing N.E.W.T.s
 
 ### crucio      
 
-_Calibrate Response for an Uncorrupted Channel Isolated from Observation_. Calibrates the single channel file starting from the raw UVFITS using `CalIter` iterations of flagging and gain calibration.
+_Calibrate Response for an Uncorrupted Channel Isolated from Observation_. Calibrates the single channel file using `CalIter` iterations of flagging and gain calibration.
 
 ### defodio     
 
