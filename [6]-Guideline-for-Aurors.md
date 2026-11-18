@@ -16,9 +16,9 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
 1. `crucio`: calibrate the single file.
 2. `defodio`: calibrate bandpass.
 3. `confringo`: calibrate the single channel and bandass, and export and flag the target file.
-9. `imperio`: self-calibrate.
-10: `incendio`: make final image.
-11. `reducto`: calibrate single channel, calibrate bandpass, self-calibrate and make final image.
+4. `imperio`: self-calibrate.
+5: `incendio`: make final image.
+6. `reducto`: calibrate single channel, calibrate bandpass, self-calibrate and make final image.
 
 
 ***
@@ -33,4 +33,4 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
 
 ***
 
-## Aurors' guide to spectral line stacking
+## Aurors' guide to spectral line analysis
