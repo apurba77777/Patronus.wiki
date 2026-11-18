@@ -56,6 +56,8 @@ Save the configuration file with an extension `.con`.
 A Sample configuration file can be found in the `templates` sub-directory along with samples of `parfile`, `flgpar` and `rfifile`. Details of these parameter files are given later in this wiki.
 
 
+It might be useful to define an environmental variable $PATRONUSPATH in your .bashrc file and add it to the $PATH variable. 
+
 ## Running the bash script
 
 Make the bash script `conjure.sh` executable and run 
@@ -93,7 +95,7 @@ which should show the following options on terminal.
 
 The Patronus installation can be tested at this stage using the sample parameter files. Provide paths to the sample parameter files in the configuration file and edit `parfile` to provide a valid path in `WorkDir`. 
 
-Try the spell `expecto_patronum` by running
+Try the Patronus charm using
 
 `conjure.sh -c [config file] -s expecto_patronum`.
 
