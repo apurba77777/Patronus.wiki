@@ -2,7 +2,9 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
 
 ## Aurors' guide for calibration and imaging
 1. Set up a configuration file `config.con` using the template.
-2. 
+2. Set up an input file `input` using the template.
+3. Confirm your Patronus conjuring skills by trying `conjure.sh -c config -s expecto_patronum`
+4. 
 
 
 ## Aurors' guide for transient search
