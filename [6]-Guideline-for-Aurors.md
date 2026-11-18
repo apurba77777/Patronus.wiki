@@ -1,19 +1,36 @@
 This guideline is strictly intended for the reference of trained Aurors, not to be used by inexperienced wizards and witches.
 
-## Aurors' guide for calibration and imaging
+## Aurors' guide to initialization
+
 1. Set up a configuration file `config.con` using the template.
 2. Set up an input file `input` using the template.
 3. Try the Patronus Charm `expecto_patronum` and make sure that you can see your Patronus.
 4. If you need a bit of light, use the spell `lumos`.
 5. Convert FITS to MS using the spell `fitstoms`.
 6. Initialize the MS file using the spell `initrawms`.
-7. 
 
 ***
 
-## Aurors' guide for transient search
+## Aurors' guide to calibration and imaging
+
+1. `crucio`: calibrate the single file.
+2. `defodio`: calibrate bandpass.
+3. `confringo`: calibrate the single channel and bandass, and export and flag the target file.
+9. `imperio`: self-calibrate.
+10: `incendio`: make final image.
+11. `reducto`: calibrate single channel, calibrate bandpass, self-calibrate and make final image.
 
 
 ***
 
-## Aurors' guide for spectral line stacking
+## Aurors' guide to time-resolved imaging
+
+
+***
+
+## Aurors' guide to transient search
+
+
+***
+
+## Aurors' guide to spectral line stacking
