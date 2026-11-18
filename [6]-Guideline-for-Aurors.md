@@ -17,14 +17,10 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
 2. `defodio`: calibrate bandpass.
 3. `confringo`: calibrate the single channel and bandass, and export and flag the target file.
 4. `imperio`: self-calibrate.
-5: `incendio`: make final image.
+5. `incendio`: make final image.
 6. `reducto`: calibrate single channel, calibrate bandpass, self-calibrate and make final image.
-
-
-***
-
-## Aurors' guide to time-resolved imaging
-
+7. `rictusempra`: average channels and subtract continuum.
+8. `petrificus`: make a snapshot image cube.
 
 ***
 
