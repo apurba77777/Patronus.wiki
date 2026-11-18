@@ -8,7 +8,9 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
    and make sure that you can see your Patronus.
 4. Convert FITS to MS using the spell \
    `fitstoms`
-5. 
+5. Initialize the MS file using the spell \
+   `initrawms`
+6. 
 
 
 ## Aurors' guide for transient search
