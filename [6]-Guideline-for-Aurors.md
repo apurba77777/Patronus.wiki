@@ -12,9 +12,11 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
    `initrawms`
 6. 
 
+***
 
 ## Aurors' guide for transient search
 
 
+***
 
 ## Aurors' guide for spectral line stacking
