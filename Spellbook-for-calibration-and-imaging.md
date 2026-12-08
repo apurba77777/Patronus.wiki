@@ -2,6 +2,7 @@
 
 Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flourishes]`, one spell per casting, and is set out with its ingredients, reagents and yield. Transcribed from the `alchemy` branch on 8 Dec 2026.
 
+
 | Term | Meaning |
 | --- | --- |
 | **Flourishes** | Command-line options that change how a spell is cast (`-i`, `-j`, `-p`, `--save`, `--interactive`, `--obliviate`) |
@@ -9,7 +10,9 @@ Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flouris
 | **Reagents** | Files that must already exist before casting |
 | **Yield** | Files and data the spell leaves behind |
 
+
 **Where things are kept** (path shorthand used throughout):
+
 
 | Symbol | Meaning |
 | --- | --- |
@@ -25,7 +28,9 @@ Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flouris
 | `uvis` | each entry of `VisUvSub` (default `R_T`) |
 | `cwd` | the chamber you cast from (the directory you run `conjure.sh` in) |
 
+
 **Laws that bind every spell**
+
 
 - Ingredients: `WorkDir`, `UvMsDir`, `LogDir`, `ImgUvDir`, `ImgDir`, `OutDir`, `CubeDir`, `VisList` and `VisUvSub` are read at every casting, and any missing directory is conjured into being.
 - Reagents: the configuration scroll `<config>.con` and the parameter file it names (`parfile`, without `.yml`).
