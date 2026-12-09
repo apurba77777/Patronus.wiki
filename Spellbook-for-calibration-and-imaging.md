@@ -1,6 +1,10 @@
 ## Reading this grimoire
 
+<br>  
+
 Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flourishes]`, one spell per casting, and is set out with its ingredients, reagents and yield.
+
+<br>  
 
 | Term | Meaning |
 | --- | --- |
@@ -8,6 +12,8 @@ Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flouris
 | **Ingredients** | Keys read from the main parameter file |
 | **Reagents** | Files that must already exist before casting |
 | **Yield** | Files and data the spell leaves behind |
+
+<br>  
 
 **Where things are kept** (path shorthand used throughout):
 
@@ -25,10 +31,14 @@ Each spell is cast through the wand, `conjure.sh -c <config> -s <spell> [flouris
 | `uvis` | each entry of `VisUvSub` (default `R_T`) |
 | `cwd` | the chamber you cast from (the directory you run `conjure.sh` in) |
 
+<br>  
+
 **Laws that bind every spell**
 
 - Ingredients: `WorkDir`, `UvMsDir`, `LogDir`, `ImgUvDir`, `ImgDir`, `OutDir`, `CubeDir`, `VisList` and `VisUvSub` are read at every casting, and any missing directory is conjured into being.
 - Reagents: the configuration scroll `<config>.con` and the parameter file it names (`parfile`, without `.yml`).
+
+<br>  
 
 **Laws that bind every warding spell** (marked *aNKflag* below; these drive off RFI)
 
@@ -44,9 +54,8 @@ Charms work no change on the data. Like every spell they read the parameter file
 | Charm | Effect |
 | --- | --- |
 | `obliviate` | Not cast on its own: as the `--obliviate` flourish it lets spells wipe and remake earlier products |
-| `lumos` | Lights up the list of spells on screen |
+| `lumos` | _List Usable Modes On Screen_ -- Lights up the list of spells on screen |
 | `revelio` | Reveals the parameter file as the wand reads it (a quick test of the YAML) |
-| `expecto_patronum` | Conjures a Patronus from `Pipe_Dir/patlib/` |
 
 ## Muggle-friendly spells
 
@@ -242,13 +251,15 @@ Binds every snapshot and its PSF into one 4-D cube (time, frequency, y, x) with 
 - **Reagents:** `I/uvis_uvsub_f_avg_mjds.txt`; `cwd/tcube_<k>.image` and `.psf` (or `tfcube_<k>`)
 - **Yield:** `O/C/uvis_uvsub_f_avg_tcube.fits` and `O/C/uvis_uvsub_f_avg_tcube_psf.fits` (`_tfcube` when `TavgChan > 0`)
 
-## Advanced spells
+<br>
 
-Advanced spells should not be attempted before passing your O.W.L.s. Each does a larger, self-contained piece of work: transfiguring the raw data in one go, summoning sources, judging convergence, or forging the final images.
+## Advanced spells and charms 
+
+Advanced spells should NOT be attempted before passing your O.W.L.s. Each does a larger, self-contained piece of work: transfiguring the raw data in one go, summoning sources, judging convergence, or forging the final images.
 
 ### `veraverto` — Vera Verto, the Goblet Transfiguration
 
-An advanced spell that works `fitstoms` and `initrawms` as one transfiguration: the raw GMRT FITS file goes in and a cleansed, trimmed, averaged `U/R.ms` comes out, with portraits of its two smallest fields drawn. If `U/R.ms` already exists the spell stops after the first half, so an already-cleansed MS is never trimmed and averaged twice; add `--obliviate` to transfigure afresh from the raw file. A Patronus appears when it is done.
+_Visibilities Extracted from Raw Archives Via Elegant Reformatting and Trimming Operations_: An advanced spell that works `fitstoms` and `initrawms` as one transfiguration: the raw GMRT FITS file goes in and a cleansed, trimmed, averaged `U/R.ms` comes out, with portraits of its two smallest fields drawn. If `U/R.ms` already exists the spell stops after the first half, so an already-cleansed MS is never trimmed and averaged twice; add `--obliviate` to transfigure afresh from the raw file. A Patronus appears when it is done.
 
 - **Flourishes:** `--obliviate` (wipe the existing `U/R.ms` and start again)
 - **Ingredients:** `RawDir`, `RawUvFile`, `RawFlagFiles`, `ReducedName`, `CalScanEnd`, `FreqRange`, `CorrProds`, `IniChanAvg`
@@ -257,7 +268,7 @@ An advanced spell that works `fitstoms` and `initrawms` as one transfiguration: 
 
 ### `accio` — the Summoning Charm
 
-Summons every source out of an image: exports it to FITS and lets PyBDSF find the islands of emission, writing a mask around them and a catalogue of Gaussians.
+_Accumulate Continuum Components in Image Output_: Summons every source out of an image: exports it to FITS and lets PyBDSF find the islands of emission, writing a mask around them and a catalogue of Gaussians.
 
 - **Flourishes:** `-i <name>` (needed in practice)
 - **Ingredients:** `TargetName`, `PeakThresh`, `IslThresh`
@@ -266,7 +277,7 @@ Summons every source out of an image: exports it to FITS and lets PyBDSF find th
 
 ### `scourgify` — the Scouring Charm
 
-Scours two images for any remaining difference: the noise in a central box and in their difference, then the positions and peak fluxes of the brightest compact sources. It pronounces whether self-calibration has converged.
+_Scrutinize Calibration Outputs and Ultimate Robustness of Gains with Image Files Yielded_: Scours two images for any remaining difference: the noise in a central box and in their difference, then the positions and peak fluxes of the brightest compact sources. It pronounces whether self-calibration has converged.
 
 - **Flourishes:** `-i <new name>` and `-j <old name>` (both required)
 - **Ingredients:** `TargetName`, `CenFrac`, `TolRms`, `TolFrac`, `MaxSrcs`, `TolPos`, `TolPeak`
@@ -275,7 +286,7 @@ Scours two images for any remaining difference: the noise in a central box and i
 
 ### `incendio` — the Fire-Making Spell
 
-Forges the final continuum image (`mtmfs`, over `FinalFreq`) and sets its model into the data. It then exports the image and its spectral-index maps and catalogues every source with PyBDSF. The same is done for each pair of neighbouring frequencies in `SubRanges`; fewer than three values means no sub-band images.
+_Image Normal Continuum Emission using Nice Data from Interferometric Observations_: Forges the final continuum image (`mtmfs`, over `FinalFreq`) and sets its model into the data. It then exports the image and its spectral-index maps and catalogues every source with PyBDSF. The same is done for each pair of neighbouring frequencies in `SubRanges`; fewer than three values means no sub-band images.
 
 - **Ingredients:** `FinImage`, `TargetName`, `FinalFreq`, `FinUvLim`, `ImRobust`, `FiNiter`, `FinSigma`, `ImgSize`, `CellSize`, `WprojPln`, `DeconScls`, `SclBias`, `ImUvTaper`, `FinIslThresh`, `FinPixThresh`, `SubRanges`
 - **Reagents:** `I/vis_avg.ms` for every `vis`, already self-calibrated
@@ -284,13 +295,13 @@ Forges the final continuum image (`mtmfs`, over `FinalFreq`) and sets its model 
   - `O/FinImage_continuum.fits`, `O/FinImage_alpha.fits`, `O/FinImage_alpha_error.fits`, `O/FinImage_src_catalogue.fits` (source list)
   - for each sub-band: `M/FinImage_sub_<lo>_<hi>.*`, `O/FinImage_sub_<lo>_<hi>.fits`, `O/FinImage_sub_<lo>_<hi>_src_cat.fits`
 
-## Dangerous spells and curses
+## Dangerous spells and curses ( Extreme caution recommended !! )
 
 Dangerous spells and curses weave several spells into one casting and run unattended, so a mistake in the parameter file runs on for a long time; do not attempt them before passing your N.E.W.T.s. Each uses the ingredients of every spell it weaves plus the extra ones listed, needs only the reagents of its first step, and leaves the yield of every step behind. None weaves in `fitstoms` or `initrawms`: cast those, or `veraverto`, first.
 
 ### `crucio` — the Cruciatus Curse
 
-Puts the calibrators through the single-channel ordeal: distils, names and binds them, then wards and binds them again, `CalIter` times over.
+_Calibrate Response for an Uncorrupted Channel Isolated from Observation_: Puts the calibrators through the single-channel ordeal: distils, names and binds them, then wards and binds them again, `CalIter` times over.
 
 - **Weaves:** `makech0` → `fluxch0` → `CalIter` × (`flagch0` → `calch0`)
 - **Extra ingredients:** `CalIter`
@@ -299,7 +310,7 @@ Puts the calibrators through the single-channel ordeal: distils, names and binds
 
 ### `defodio` — the Gouging Spell
 
-Gouges the shape of the band out of the flux calibrator, warding and binding `BpIter` times; with `PhaseBpCal`, it then does the same on the phase calibrator after divining its spectrum.
+_Determine Effects of Frequency Ousting Detected Interference in Observation_: Gouges the shape of the band out of the flux calibrator, warding and binding `BpIter` times; with `PhaseBpCal`, it then does the same on the phase calibrator after divining its spectrum.
 
 - **Weaves:** `exbpcal` → `BpIter` × (`flagbpcal` → `calbpcal`); if `PhaseBpCal`: `modpcalspec` → `BpIter` × (`phflagbpcal` → `phcalbpcal`)
 - **Extra ingredients:** `BpIter`, `PhaseBpCal`
@@ -308,7 +319,7 @@ Gouges the shape of the band out of the flux calibrator, warding and binding `Bp
 
 ### `confringo` — the Blasting Curse
 
-Blasts through the whole calibration in one casting, from the cleansed MS to a calibrated, warded target.
+_Calibrate Observation for Normal and Frequency Response of the Instrument with Natural Good Objects_: Blasts through the whole calibration in one casting, from the cleansed MS to a calibrated, warded target.
 
 - **Weaves:** `crucio` → `defodio` → `extarget` → `flagtarget`
 - **Extra ingredients:** those of `crucio` and `defodio`
@@ -317,7 +328,7 @@ Blasts through the whole calibration in one casting, from the cleansed MS to a c
 
 ### `imperio` — the Imperius Curse
 
-Takes command of self-calibration and drives it, round after round, until the image stops changing.
+_Iterative Mapping of Persistent Emission in Radio using Interferometric Observations_: Takes command of self-calibration and drives it, round after round, until the image stops changing.
 
 - **Weaves:** `avgtarget` → repeated rounds of `imgtarget`, `accio`, `scourgify`, `selfcal` and `flagselfcal` (the ritual below)
 - **Flourishes:** `--interactive`; `--obliviate` (first ward only)
@@ -338,7 +349,7 @@ Phase mode yields to amplitude-and-phase after `MaxIter[0]` attempts, and the ri
 
 ### `reducto` — the Reductor Curse
 
-Reduces the whole observation to finished continuum images in one casting: calibration, self-calibration and the final images.
+_Reduce entire dataset to usable calibrated target outputs_: Reduces the whole observation to finished continuum images in one casting: calibration, self-calibration and the final images.
 
 - **Weaves:** `confringo` → `imperio` → `incendio`
 - **Extra ingredients:** those of `confringo` and `imperio`
@@ -347,7 +358,7 @@ Reduces the whole observation to finished continuum images in one casting: calib
 
 ### `rictusempra` — the Tickling Charm
 
-Tickles the steady continuum out of the visibilities and wards what is left.
+_Remove Image Components Through Uv Subtraction and Endeavour Mitigation of Persistent Radio Aberrations_: Tickles the steady continuum out of the visibilities and wards what is left.
 
 - **Weaves:** `getuvsub` → `flaguvsub`
 - **Extra ingredients:** none
@@ -356,7 +367,7 @@ Tickles the steady continuum out of the visibilities and wards what is left.
 
 ### `petrificus` — Petrificus Totalus, the Full Body-Bind
 
-Freezes every moment of the residual sky and binds them all into one cube.
+_Produce and Encapsulate Time Resolved Images into a Fits Image by Combining Unique Snapshots_: Freezes every moment of the residual sky and binds them all into one cube.
 
 - **Weaves:** `metronome` → `snapshot` → `makefits`
 - **Extra ingredients:** none
