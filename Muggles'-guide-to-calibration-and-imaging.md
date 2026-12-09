@@ -49,14 +49,14 @@ The antenna gains are solved on one clean channel near `SingleChan`, for both ca
 
 ```bash
 spell makech0        # extract the channel nearest SingleChan for both calibrators
-spell fluxch0        # set the flux calibrator's model (setjy)
+spell fluxch0        # set the flux calibrator's model 
 ```
 
 Inspect the single channel file. Use the following spells to flag RFI and (re)calculate the gains:
 
 ```bash
-spell flagch0        # aNKflag the two calibrators (FlgCalCh0 rules)
-spell calch0         # solve and apply the gains; bootstrap the phase calibrator's flux
+spell flagch0        # aNKflag the two calibrators 
+spell calch0         # solve and apply the gains; set the phase calibrator's flux
 ```
 Repeat this until you are happy with the calibrated visibilities and/or the gain solutions.
 
@@ -70,7 +70,7 @@ The result you need for the next step is `UvMsDir/<ReducedName>_ch0.fl`. If `mak
 
 ## Step 3 — Bandpass calibration
 
-The bandpass, the shape of each antenna's response across frequency, is solved on the flux calibrator. If `PhaseBpCal: True`, it is solved again on the phase calibrator, which usually lies much closer to the target on the sky. This is the loop `defodio` runs `BpIter` times.
+The bandpass, the shape of each antenna's response across frequency, is solved on the flux calibrator. If `PhaseBpCal: True`, it is solved again on the phase calibrator, which usually lies much closer to the target on the sky. 
 
 **3a. Flux calibrator**
 
@@ -78,29 +78,34 @@ The bandpass, the shape of each antenna's response across frequency, is solved o
 spell exbpcal        # apply the gains and extract the flux calibrator, with its model
 ```
 
-Then repeat this pair two or three times (the template's `BpIter` is 3):
+Inspect the calibrator file. Use the following spells to flag RFI and (re)calculate the bandpass:
 
 ```bash
-spell flagbpcal      # aNKflag the flux calibrator (FlgCalBp rules, baseline mode)
+spell flagbpcal      # aNKflag the flux calibrator 
 spell calbpcal       # solve and apply the bandpass
 ```
+Repeat this until you are happy with the calibrated visibilities and/or the bandpass solutions.
 
-Check `LogDir/bpcal_<FluxCal>_calibrated.png` (amplitude and phase against uv distance and frequency) and `LogDir/bpcal_<ReducedName>_<FluxCal>.png` (the bandpass solutions). After calibration the spectrum should be flat, with RFI channels flagged away.
+Check `LogDir/bpcal_<FluxCal>_calibrated.png` (amplitude and phase against uv distance and frequency) and `LogDir/bpcal_<ReducedName>_<FluxCal>.png` (the bandpass solutions). After calibration the spectrum should be flat.
 
 **3b. Phase calibrator** (only if `PhaseBpCal: True`)
 
+Calculate the phase calibrator's spectrum and set it as the model using:
+
 ```bash
-spell modpcalspec    # fit the phase calibrator's spectrum and extract it with that model
+spell modpcalspec    # fit the phase calibrator's spectrum 
 ```
 
 Check `LogDir/pcal_<ReducedName>_specfit.png`: the polynomial (order `SpecPoly`) should follow the measured spectrum. If it does not, change `SpecPoly` or `SpecOutMad`, cast `spell revelio`, then cast `spell modpcalspec --obliviate`.
 
-Then repeat this pair two or three times:
+
+Inspect the calibrator file. Use the following spells to flag RFI and (re)calculate the bandpass:
 
 ```bash
 spell phflagbpcal    # aNKflag the phase calibrator
 spell phcalbpcal     # solve and apply its bandpass
 ```
+Repeat this until you are happy with the calibrated visibilities and/or the bandpass solutions.
 
 Check `LogDir/bpcal_<PhaseCal>_calibrated.png` and `LogDir/bpcal_<ReducedName>_<PhaseCal>.png` as for the flux calibrator.
 
@@ -110,7 +115,7 @@ The gains and the bandpass are applied to the target, which is then extracted in
 
 ```bash
 spell extarget       # apply gains + bandpass; extract UvMsDir/<ReducedName>_<TargetName>.ms
-spell flagtarget     # aNKflag the target (FlgNorm rules)
+spell flagtarget     # aNKflag the target 
 ```
 
 `extarget` takes the bandpass from the phase calibrator when `PhaseBpCal: True`, otherwise from the flux calibrator, and always writes the target file afresh. `flagtarget` makes no plot; read its log, `LogDir/target_<TargetName>_log.txt`, to see how much was flagged.
