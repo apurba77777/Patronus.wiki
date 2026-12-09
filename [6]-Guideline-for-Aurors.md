@@ -8,6 +8,7 @@ This guideline is strictly intended for the reference of trained Aurors, not to 
 4. If you need a bit of light, use the spell `lumos`.
 5. Convert FITS to MS using the spell `fitstoms`.
 6. Initialize the MS file using the spell `initrawms`.
+7. If you are sure about your parameter file, use `veraverto` to run steps 5 and 6 together.
 
 ***
 
