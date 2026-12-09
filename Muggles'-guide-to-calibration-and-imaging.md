@@ -45,19 +45,20 @@ This flags autocorrelations, the first and last `CalScanEnd` seconds of every sc
 
 ## Step 2 — Gain calibration on a single channel
 
-The antenna gains are solved on one clean channel near `SingleChan`, for both calibrators. Flagging and calibrating are repeated in turn, each pass removing more bad data, the same loop `crucio` runs `CalIter` times.
+The antenna gains are solved on one clean channel near `SingleChan`, for both calibrators. Use the following spells to initialize single channel calibration:
 
 ```bash
 spell makech0        # extract the channel nearest SingleChan for both calibrators
 spell fluxch0        # set the flux calibrator's model (setjy)
 ```
 
-Then repeat the pair below three or four times (the template's `CalIter` is 4):
+Inspect the single channel file. Use the following spells to flag RFI and (re)calculate the gains:
 
 ```bash
 spell flagch0        # aNKflag the two calibrators (FlgCalCh0 rules)
 spell calch0         # solve and apply the gains; bootstrap the phase calibrator's flux
 ```
+Repeat this until you are happy with the calibrated visibilities and/or the gain solutions.
 
 Check after each pass:
 
