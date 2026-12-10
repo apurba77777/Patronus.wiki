@@ -55,7 +55,7 @@ spell fluxch0        # set the flux calibrator's model
 Inspect the single channel file. Use the following spells to flag RFI and (re)calculate the gains:
 
 ```bash
-spell flagch0        # aNKflag the two calibrators 
+spell flagch0        # flag the two calibrators 
 spell calch0         # solve and apply the gains; set the phase calibrator's flux
 ```
 Repeat this until you are happy with the calibrated visibilities and/or the gain solutions.
@@ -81,7 +81,7 @@ spell exbpcal        # apply the gains and extract the flux calibrator, with its
 Inspect the calibrator file. Use the following spells to flag RFI and (re)calculate the bandpass:
 
 ```bash
-spell flagbpcal      # aNKflag the flux calibrator 
+spell flagbpcal      # flag the flux calibrator 
 spell calbpcal       # solve and apply the bandpass
 ```
 Repeat this until you are happy with the calibrated visibilities and/or the bandpass solutions.
@@ -102,7 +102,7 @@ Check `LogDir/pcal_<ReducedName>_specfit.png`: the polynomial (order `SpecPoly`)
 Inspect the calibrator file. Use the following spells to flag RFI and (re)calculate the bandpass:
 
 ```bash
-spell phflagbpcal    # aNKflag the phase calibrator
+spell phflagbpcal    # flag the phase calibrator
 spell phcalbpcal     # solve and apply its bandpass
 ```
 Repeat this until you are happy with the calibrated visibilities and/or the bandpass solutions.
@@ -121,7 +121,7 @@ spell extarget       # apply gains + bandpass; extract UvMsDir/<ReducedName>_<Ta
 RFI flagging in the target file can be done using
 
 ```bash
-spell flagtarget     # aNKflag the target 
+spell flagtarget     # flag the target 
 ```
 
 `flagtarget` makes no plot; read its log, `LogDir/target_<TargetName>_log.txt`, to see how much was flagged.
@@ -153,7 +153,7 @@ spell selfcal -p                 # phase-only solutions which are applied to the
 To flag RFI in the self-calibrated file use
 
 ```bash
-spell flagselfcal                # aNKflag the self-calibrated data
+spell flagselfcal                # flag the self-calibrated data
 ```
 
 - Always give `-p` here. Without it, `selfcal` solves for amplitude as well, which is too early while the model is still rough.
@@ -170,26 +170,20 @@ spell selfcal                    # amplitude and phase (no -p)
 
 - Repeat until self-calibration converges.
 
-## Step 6 — Continuum model and its subtraction
+## Step 6 — Continuum model subtraction
 
-To find transients, the steady sky is removed from the visibilities, leaving only what changes. `getuvsub` subtracts the model stored as `ImgDir/<FinImage>.model.tt0` and `.tt1`, which is exactly what `imgtarget` writes. So the last self-calibration image can serve as the continuum model, with no advanced spell needed.
-
-1. Set `FinImage` to the full name of your last image from step 5, for example `J1832_sc8`, and cast `spell revelio`. `ImgSize`, `CellSize` and `WprojPln` must stay as they were when that image was made.
-2. Subtract the model and flag what is left:
+To find transients, the steady sky is removed from the visibilities, leaving only what changes. Subtract the model and flag the continuum-subtracted visibilities using:
 
    ```bash
    spell getuvsub     # apply the self-cal gains to the full-resolution target; subtract the model
-   spell flaguvsub    # aNKflag the residuals (FlgUvsub rules); Hanning-smooth; average FinChanAvg channels
+   spell flaguvsub    # flag the residuals; Hanning-smooth; average FinChanAvg channels
    ```
-3. Check `LogDir/caltar_uvsub.png`. The residual amplitudes should look like noise, with no structure left in uv distance.
 
-The result is `ImgUvDir/<ReducedName>_<TargetName>_uvsub_f_avg.ms`.
-
-Note: the self-calibration image covers only `ScalFreq`, so outside that range the model relies on its spectral index (`tt1`). If residual continuum remains across a wide band, the advanced spell `incendio` makes a full-band model over `FinalFreq`: set `FinImage` to a new name (for example `J1832_final`), cast `spell revelio` and `spell incendio`, then repeat this step.
+The resultant visibilities should be in `ImgUvDir/<ReducedName>_<TargetName>_uvsub_f_avg.ms`.
 
 ## Step 7 — Snapshots and the FITS time cube
 
-The residuals are imaged at every timestamp and the images are bound into one 4-D FITS cube (time, frequency, y, x), with a matching PSF cube. Cast these spells from the run directory, since the snapshot images are written there.
+The residuals can be imaged in discreet time intervals and the images are combined into one 4-D FITS cube (time, frequency, y, x), with a matching PSF cube. Cast these spells from the run directory, since the snapshot images are written there.
 
 1. **List the timestamps.**
 
@@ -208,21 +202,4 @@ The residuals are imaged at every timestamp and the images are bound into one 4-
    Open the trial cube and check the image size, the pixel size and the noise. `TavgChan: -1` gives one continuum plane per timestamp; a positive `TavgChan` gives channel cubes that many channels wide.
 3. **Make the full cube.** Set `TNImg: -1`, cast `spell revelio`, then cast `spell snapshot` and `spell makefits` again.
 
-The result is `OutDir/CubeDir/<ReducedName>_<TargetName>_uvsub_f_avg_tcube.fits` and `…_tcube_psf.fits` (`_tfcube` when `TavgChan` is positive): the FITS time cube, ready for `cast.sh`.
-
-## When a step goes wrong
-
-Fix the parameter file, cast `spell revelio` to confirm the change, and cast the step again. Most spells simply replace their earlier results. A few protect what they made last time and need the `--obliviate` flourish (the obliviate charm) to start afresh:
-
-| Spell | Without `--obliviate`, if its output exists | To redo it |
-| --- | --- | --- |
-| `fitstoms` | Does nothing | `spell fitstoms --obliviate`, then `spell initrawms` again |
-| `initrawms` | Works on the already-cleansed MS a second time | Start from `spell fitstoms --obliviate` |
-| `makech0` | Refuses | `spell makech0 --obliviate` |
-| `modpcalspec` | Reuses the old phase-calibrator scans | `spell modpcalspec --obliviate` |
-| `imgtarget` | Builds on the image of the same name | Use a new `-i` name instead |
-
-Two rules keep a reduction consistent:
-
-- **Redo everything downstream.** Every step builds on the ones before it, so after redoing a step, cast all the later steps again in order. A new bandpass, for instance, means a new `extarget`, `flagtarget` and self-calibration.
-- **Keep the log.** With `--flagrate` in the `spell` shortcut, everything printed goes to the log file named in the `.con`. When something looks wrong, the warnings there usually say why.
+The resultant files are `OutDir/CubeDir/<ReducedName>_<TargetName>_uvsub_f_avg_tcube.fits` and `…_tcube_psf.fits` (`_tfcube` when `TavgChan` is positive).
