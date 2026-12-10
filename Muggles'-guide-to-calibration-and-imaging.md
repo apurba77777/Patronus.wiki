@@ -18,9 +18,9 @@ spell lumos      # list the spells the wand knows
 spell revelio    # print the parameter file as the wand reads it
 ```
 
-`revelio` is your proof that the input YAML is valid and says what you meant. It also creates every working directory. Cast it again whenever you edit the parameter file during the reduction; the steps below remind you where.
+Check that the input YAML is valid and says what you meant. Cast it again whenever you edit the parameter file during the reduction.
 
-Plots and aNKflag logs go to `WorkDir/LogDir`. Look at them after each step: they are how you catch a problem before it spreads into later steps.
+Plots and aNKflag logs go to `WorkDir/LogDir`. Look at them after each step to catch a problem before it spreads into later steps.
 
 ## Step 1 — Raw FITS to a clean Measurement Set
 
@@ -35,7 +35,7 @@ Check:
 - `UvMsDir/<ReducedName>.ms.listobs`: are the field names, scans and frequencies what you expected? The names must match `FluxCal`, `PhaseCal` and `TargetName` exactly.
 - `LogDir/rawspec_<ReducedName>.png`: raw amplitude (log scale) and phase against frequency for the two smallest fields. Use it to choose `FreqRange` and the RFI ranges in `rfifile.txt` before the next spell. A boxed "file is strange" warning means fewer than two fields hold data; stop and check the raw file.
 
-If you change `FreqRange` or anything else in the parameter file now, cast `spell revelio` again.
+If you change `FreqRange` or anything else in the parameter file now, cast `spell revelio` again. Then initialize the raw MS file using
 
 ```bash
 spell initrawms
@@ -111,65 +111,64 @@ Check `LogDir/bpcal_<PhaseCal>_calibrated.png` and `LogDir/bpcal_<ReducedName>_<
 
 ## Step 4 — The calibrated target
 
-The gains and the bandpass are applied to the target, which is then extracted into its own file and flagged.
+To apply the gains and the bandpass to the target, and extract it into its own file, use
 
 ```bash
 spell extarget       # apply gains + bandpass; extract UvMsDir/<ReducedName>_<TargetName>.ms
+```
+
+`extarget` takes the bandpass from the phase calibrator when `PhaseBpCal: True`, otherwise from the flux calibrator, and always writes the target file afresh.
+RFI flagging in the target file can be done using
+
+```bash
 spell flagtarget     # aNKflag the target 
 ```
 
-`extarget` takes the bandpass from the phase calibrator when `PhaseBpCal: True`, otherwise from the flux calibrator, and always writes the target file afresh. `flagtarget` makes no plot; read its log, `LogDir/target_<TargetName>_log.txt`, to see how much was flagged.
+`flagtarget` makes no plot; read its log, `LogDir/target_<TargetName>_log.txt`, to see how much was flagged.
 
-The target file `UvMsDir/<ReducedName>_<TargetName>.ms` is the end of calibration and the start of imaging.
+## Step 5 — Self-calibration process 
 
-## Step 5 — Self-calibration by hand
+You can optionally self-calibrate the target visibilities using the following steps.
 
-Self-calibration improves the gains using a model of the target field itself: image, solve against the image's model, flag, image again, and stop when the image no longer changes. Start with phase-only rounds, then finish with one or two amplitude-and-phase rounds.
-
-**5a. Average the target** (once)
+**5a. Average the target** (if indeed necessary)
 
 ```bash
 spell avgtarget      # average TarChanAvg channels -> ImgUvDir/<ReducedName>_<TargetName>_avg.ms
 ```
 
-Check `LogDir/avgvis.png`.
-
-**5b. The first image**
+**5b. Image the target**
 
 ```bash
-spell imgtarget -i sc0 --save    # image over ScalFreq; --save writes the model into the data
-spell accio -i sc0               # find sources: mask and catalogue for this image
+spell imgtarget -i sc0 --save    # --save writes the model into the visibility file
 ```
 
 Look at `ImgDir/<TargetName>_sc0.fits` in your favourite viewer. Every round below gets a new name (`sc1`, `sc2`, …), so you can compare them later.
 
-**5c. Phase-only rounds.** Repeat this block, raising the number each time:
+**5c. Phase-only self-cal**
 
 ```bash
-spell selfcal -p                 # phase-only solutions at interval ScalInt0; apply them
+spell selfcal -p                 # phase-only solutions which are applied to the target file
+```
+
+To flag RFI in the self-calibrated file use
+
+```bash
 spell flagselfcal                # aNKflag the self-calibrated data
-spell imgtarget -i sc1 --save    # new image and model
-spell accio -i sc1
-spell scourgify -i sc1 -j sc0    # compare the new image (-i) with the previous one (-j)
 ```
 
 - Always give `-p` here. Without it, `selfcal` solves for amplitude as well, which is too early while the model is still rough.
 - Check `LogDir/selfcal.png` after each `selfcal`: the phase solutions should be smooth in time.
-- After the first round, shorten the solution interval: set `ScalInt0` to the template's `PcalIntMin` value (`50s`) and cast `spell revelio`.
-- Optional: to clean only where `accio` found emission, set `MaskFile` to the previous round's mask, for example `<WorkDir><ImgDir><TargetName>_sc1_src_mask.mask`, and cast `spell revelio`. Leave it as `Null` to clean the whole image.
-- Stop when `scourgify` reports convergence, or after about `MaxIter[0]` (6) rounds.
+- Repeat until self-calibration converges.
 
-**5d. Amplitude-and-phase rounds.** Set `ScalInt0` to a long interval (the template's `APcalInt`, `500s`), cast `spell revelio`, then repeat once or twice:
+**5d. Amplitude-and-phase self-cal**
+
+After phase-only self-cal converges, use the following for amplitude-and-phase self-cal:
 
 ```bash
 spell selfcal                    # amplitude and phase (no -p)
-spell flagselfcal
-spell imgtarget -i sc7 --save
-spell accio -i sc7
-spell scourgify -i sc7 -j sc6
 ```
 
-Note the name of your last, converged image (here `sc8`, say). Step 6 uses its model, and `ImgUvDir/<ReducedName>_<TargetName>_avg.scal` now holds the final self-calibration solutions.
+- Repeat until self-calibration converges.
 
 ## Step 6 — Continuum model and its subtraction
 
